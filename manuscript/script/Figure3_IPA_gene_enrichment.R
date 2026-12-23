@@ -1,5 +1,5 @@
 library(ggplot2)
-result <- read.table('files/JHU_COAD_final_gene_sum/JHU_COAD_diffexp_beta_IPA_pathway/JHU_COAD_diffexp_beta_35_IPA_pathway.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
+result <- read.table('files/retune_top_gene_IPA/JHU_PRAD_retune_top50_gene_IPA_pathway.txt', header = T, sep = '\t', quote = '', skip = 2, stringsAsFactors = F)
 result <- result[grepl('Cancer', result$Ingenuity.Canonical.Pathways) | grepl('cancer', result$Ingenuity.Canonical.Pathways), ]
 result$Ingenuity.Canonical.Pathways <- as.factor(result$Ingenuity.Canonical.Pathways)
 result <- result[order(result$X.log.p.value., decreasing = T), ]
@@ -14,8 +14,8 @@ ggplot(result) + geom_bar(stat="identity", width=0.6, aes(reorder(Ingenuity.Cano
   theme(axis.text.y = element_text(size = 20),
         axis.text.x = element_text(size = 20))
 
-result <- read.table('files/JHU_COAD_final_gene_sum/JHU_COAD_diffexp_beta_IPA_pathway/JHU_COAD_diffexp_beta_35_IPA_disease_detail.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
-result <- result[grepl('Colon ', result$Diseases.or.Functions.Annotation) | grepl('Colore', result$Diseases.or.Functions.Annotation) | grepl('colore', result$Diseases.or.Functions.Annotation), ]
+result <- read.table('files/retune_top_gene_IPA/JHU_PRAD_retune_top50_gene_IPA_disease.txt', header = T, sep = '\t', quote = '', skip = 2, stringsAsFactors = F)
+result <- result[grepl('Prostat', result$Diseases.or.Functions.Annotation) | grepl('prostat', result$Diseases.or.Functions.Annotation), ]
 result$Diseases.or.Functions.Annotation <- as.factor(result$Diseases.or.Functions.Annotation)
 ggplot(result) + geom_bar(stat="identity", width=0.6, aes(reorder(Diseases.or.Functions.Annotation, p.value, decreasing = T),-log10(p.value)),fill="#b2182b",colour="#1d2a33") + 
   coord_flip() +

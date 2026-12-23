@@ -1,11 +1,11 @@
 library(ggplot2)
 library(RColorBrewer)
 
-df_gene <- read.table('JHU_COAD_microbe_q75m2_gene_q75m2_sampleType_0.15_32_128_0.001_35_explanation_gene.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
-df_pathway <- read.table('JHU_COAD_microbe_q75m2_gene_q75m2_sampleType_0.15_32_128_0.001_35_explanation_pathway_feature.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
-df_microbe <- read.table('JHU_COAD_microbe_q75m2_gene_q75m2_sampleType_0.15_32_128_0.001_35_explanation_microbe.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
+df_gene <- read.table('JHU_PRAD_microbe_q75m2_gene_q75m2_sampleType_explanation_gene.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
+df_pathway <- read.table('JHU_PRAD_microbe_q75m2_gene_q75m2_sampleType_explanation_pathway_feature.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
+df_microbe <- read.table('JHU_PRAD_microbe_q75m2_gene_q75m2_sampleType_explanation_microbe.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
 df_pathway_gene <- read.table('../data/wikipath2021.tsv', header = F, sep = '\t', quote = '', stringsAsFactors = F)
-df_pathway_microbe <- read.table('../data/wikipath_JHU_COAD_microbe.txt', header = F, sep = '\t', quote = '', stringsAsFactors = F)
+df_pathway_microbe <- read.table('../data/wikipath_JHU_PRAD_microbe.txt', header = F, sep = '\t', quote = '', stringsAsFactors = F)
 num_pathway <- 20
 
 list_gene_length <- c()
@@ -38,7 +38,7 @@ a <- ggplot(df_pathway_gene_sum[1:num_pathway, ]) +
     theme(text = element_text(size = 20)) +
     scale_y_continuous(expand = c(0, 0)) + 
     coord_flip()
-ggsave('../plot/JHU_final/top_pathway_barplot/JHU_COAD_final_35_top_pathway_gene_color.png', width = 2000, height = 1500, units = 'px')
+ggsave('../plot/JHU_final/top_pathway_barplot/JHU_PRAD_top_pathway_gene_color.png', width = 2000, height = 1500, units = 'px')
 a <- ggplot(df_pathway_gene_sum[1:num_pathway, ]) + 
     geom_bar(aes(x = factor(pathway, levels = rev(df_pathway_gene_sum$pathway)), y = index), stat = 'identity', 
              fill = '#f4a582') + # Change color here
@@ -48,7 +48,7 @@ a <- ggplot(df_pathway_gene_sum[1:num_pathway, ]) +
     scale_y_continuous(expand = c(0, 0)) + 
     theme(text = element_text(size = 20)) +
     coord_flip()
-ggsave('../plot/JHU_final/top_pathway_barplot/JHU_COAD_final_35_top_pathway_gene_color.pdf', width = 3000, height = 3000, units = 'px')
+ggsave('../plot/JHU_final/top_pathway_barplot/JHU_PRAD_top_pathway_gene_color.pdf', width = 3000, height = 3000, units = 'px')
 
 a <- ggplot(df_pathway_microbe_sum[1:num_pathway, ]) + 
     geom_bar(aes(x = factor(pathway, levels = rev(df_pathway_microbe_sum$pathway)), y = index), stat = 'identity', 
@@ -59,7 +59,7 @@ a <- ggplot(df_pathway_microbe_sum[1:num_pathway, ]) +
     scale_y_continuous(expand = c(0, 0)) + 
     theme(text = element_text(size = 20)) +
     coord_flip()
-ggsave('../plot/JHU_final/top_pathway_barplot/JHU_COAD_final_35_top_pathway_microbe_color.png', width = 2000, height = 1500, units = 'px')
+ggsave('../plot/JHU_final/top_pathway_barplot/JHU_PRAD_top_pathway_microbe_color.png', width = 2000, height = 1500, units = 'px')
 a <- ggplot(df_pathway_microbe_sum[1:num_pathway, ]) + 
     geom_bar(aes(x = factor(pathway, levels = rev(df_pathway_microbe_sum$pathway)), y = index), stat = 'identity', 
              fill = '#92c5de') + # Change color here
@@ -69,4 +69,4 @@ a <- ggplot(df_pathway_microbe_sum[1:num_pathway, ]) +
     scale_y_continuous(expand = c(0, 0)) + 
     theme(text = element_text(size = 20)) +
     coord_flip()
-ggsave('../plot/JHU_final/top_pathway_barplot/JHU_COAD_final_35_top_pathway_microbe_color.pdf', width = 3000, height = 3000, units = 'px')
+ggsave('../plot/JHU_final/top_pathway_barplot/JHU_PRAD_top_pathway_microbe_color.pdf', width = 3000, height = 3000, units = 'px')

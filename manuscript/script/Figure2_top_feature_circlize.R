@@ -1,8 +1,8 @@
 library(circlize)
 library(RColorBrewer)
 
-df_gene <- read.table('JHU_COAD_microbe_q75m2_gene_q75m2_sampleType_0.15_32_128_0.001_35_explanation_gene.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
-df_microbe <- read.table('JHU_COAD_microbe_q75m2_gene_q75m2_sampleType_0.15_32_128_0.001_35_explanation_microbe.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
+df_gene <- read.table('JHU_PRAD_microbe_q75m2_gene_q75m2_sampleType_explanation_gene.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
+df_microbe <- read.table('JHU_PRAD_microbe_q75m2_gene_q75m2_sampleType_explanation_microbe.txt', header = T, sep = '\t', quote = '', stringsAsFactors = F)
 
 gene_sum <- as.data.frame(sort(colSums(df_gene[, 2:ncol(df_gene)]), decreasing = T))
 colnames(gene_sum) <- c('value')
@@ -15,7 +15,7 @@ df_microbe_sum$microbe <- stringr::str_wrap(gsub('\\.', ' ', df_microbe_sum$micr
 df_gene_anno <- read.table('../data/NCG_cancerdrivers_annotation_supporting_evidence.tsv', sep = '\t', quote = '', header = T, stringsAsFactors = F)
 COAD_gene_list <- unique(df_gene_anno$symbol[df_gene_anno$primary_site %in% c('colorectal', 'multiple')])
 
-pdf('../plot/JHU_final/top_gene_microbe_circlize/JHU_COAD_final_35_top50_gene_circlize.pdf', width = 10, height = 10)
+pdf('../plot/JHU_final/top_gene_microbe_circlize/JHU_PRAD_top50_gene_circlize.pdf', width = 10, height = 10)
 
 circos.clear()
 circos.par("gap.degree" = 20, "cell.padding" = c(0, 0, 0, 0), "start.degree" = 90, "circle.margin" = c(0.6))
@@ -51,7 +51,7 @@ for (j in 1:50) {
 
 dev.off()
 
-pdf('../plot/JHU_final/top_gene_microbe_circlize/JHU_COAD_final_35_top50_microbe_circlize.pdf', width = 10, height = 10)
+pdf('../plot/JHU_final/top_gene_microbe_circlize/JHU_PRAD_top50_microbe_circlize.pdf', width = 10, height = 10)
 
 circos.clear()
 circos.par("gap.degree" = 20, "cell.padding" = c(0, 0, 0, 0), "start.degree" = 90, "circle.margin" = c(0.9))
